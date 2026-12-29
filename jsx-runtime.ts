@@ -60,14 +60,15 @@ export function jsx(
 ): JSXElement {
   if (typeof type === "string") {
     let tagName = type;
-    let { children, ...properties } = props as JSXElementProps;
-    let className = properties.class ? { className: properties.class } : null;
+    let { children, class: classAttr, ...properties } =
+      props as JSXElementProps;
+    let className = classAttr ? { className: classAttr } : null;
 
     if (tagName === "template") {
       return {
         type: "element",
         tagName,
-        properties: { ...properties, ...className },
+        properties: { ...properties, ...className } as hast.Properties,
         children: [],
         content: {
           type: "root",
@@ -78,7 +79,7 @@ export function jsx(
       return {
         type: "element",
         tagName,
-        properties: { ...properties, ...className },
+        properties: { ...properties, ...className } as hast.Properties,
         children: read(children).filter((child) => child.type !== "doctype"),
       };
     }

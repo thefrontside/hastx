@@ -137,6 +137,16 @@ describe("JSX runtime", () => {
     expect(el.properties.className).toEqual("button");
   });
 
+  it("does not keep `class` next to `className` (#15)", () => {
+    let el = <div class="test">Hello World</div>;
+    //@ts-expect-error properties are not typed on JSX.Element
+    expect(el.properties).toEqual({ className: "test" });
+
+    let tpl = <template class="tpl">foo</template>;
+    //@ts-expect-error properties are not typed on JSX.Element
+    expect(tpl.properties).toEqual({ className: "tpl" });
+  });
+
   it("supports <template>", () => {
     expect(<template>foo</template>).toEqual(h("template", "foo"));
   });
